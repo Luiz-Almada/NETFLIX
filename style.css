@@ -1,0 +1,268 @@
+* {
+  margin: 0; /* Remove margens padrão do navegador */
+  padding: 0; /* Remove preenchimento padrão do navegador */
+  box-sizing: border-box; /* Inclui border e padding na largura/altura total */
+}
+
+:root {
+  --bg-body: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%); /* Gradiente escuro para body */
+  --bg-main: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(20, 20, 20, 0.9) 100%); /* Gradiente para main */
+  --text-color: #ffffff; /* Texto branco */
+  --shadow-color: rgba(0, 0, 0, 0.8); /* Sombra escura */
+  --profile-shadow: rgba(0, 0, 0, 0.6); /* Sombra dos perfis */
+  --border-hover: #fff; /* Borda branca no hover */
+}
+
+.light-mode {
+  --bg-body: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%); /* Gradiente claro para body */
+  --bg-main: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(240, 240, 240, 0.9) 100%); /* Gradiente claro para main */
+  --text-color: #000000; /* Texto preto */
+  --shadow-color: rgba(0, 0, 0, 0.3); /* Sombra clara */
+  --profile-shadow: rgba(0, 0, 0, 0.2); /* Sombra clara dos perfis */
+  --border-hover: #000; /* Borda preta no hover */
+}
+
+html, body {
+  width: 100%; /* Largura total da viewport */
+  height: 100%; /* Altura total da viewport */
+}
+
+body {
+  background: var(--bg-body); /* Usa variável para gradiente */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define fonte padrão */
+  color: var(--text-color); /* Usa variável para cor do texto */
+  overflow-x: hidden; /* Remove scroll horizontal */
+  transition: background 0.3s ease, color 0.3s ease; /* Transição suave para mudanças de tema */
+}
+
+#theme-toggle {
+  position: absolute; /* Posiciona absolutamente */
+  top: 20px; /* 20px do topo */
+  right: 20px; /* 20px da direita */
+  background: transparent; /* Fundo transparente */
+  border: 1px solid var(--text-color); /* Borda com cor do texto */
+  color: var(--text-color); /* Cor do ícone */
+  font-size: 1.5rem; /* Tamanho do ícone */
+  padding: 10px; /* Espaçamento interno */
+  border-radius: 50%; /* Bordas arredondadas */
+  cursor: pointer; /* Cursor de ponteiro */
+  transition: all 0.3s ease; /* Transição suave */
+}
+
+#theme-toggle:hover {
+  background: var(--text-color); /* Fundo com cor do texto no hover */
+  color: var(--bg-body); /* Cor do ícone invertida */
+}
+
+main {
+  display: flex; /* Ativa layout flexível */
+  flex-direction: column; /* Organiza itens em coluna (vertical) */
+  justify-content: center; /* Centraliza itens verticalmente */
+  align-items: center; /* Centraliza itens horizontalmente */
+  min-height: 100vh; /* Altura mínima de 100% da viewport */
+  padding: 40px 20px; /* Espaço interno: 40px acima/abaixo, 20px esquerda/direita */
+  background: var(--bg-main); /* Usa variável para gradiente */
+}
+
+h1 {
+  font-size: 3.5rem; /* Tamanho grande do título */
+  font-weight: 700; /* Texto em negrito */
+  margin-bottom: 60px; /* Espaço abaixo do título */
+  text-align: center; /* Alinha título no centro */
+  letter-spacing: 2px; /* Aumenta espaçamento entre letras */
+  text-shadow: 0 4px 20px var(--shadow-color); /* Sombra suave usando variável */
+  animation: fadeInDown 0.8s ease-out; /* Aplica animação de entrada de cima */
+}
+
+/* Animações */
+@keyframes fadeInDown {
+  from {
+    opacity: 0; /* Começa transparente */
+    transform: translateY(-30px); /* Começa 30px acima */
+  }
+  to {
+    opacity: 1; /* Termina visível */
+    transform: translateY(0); /* Termina na posição final */
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0; /* Começa transparente */
+    transform: translateY(30px); /* Começa 30px abaixo */
+  }
+  to {
+    opacity: 1; /* Termina visível */
+    transform: translateY(0); /* Termina na posição final */
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0; /* Começa transparente */
+    transform: scale(0.8); /* Começa 80% do tamanho */
+  }
+  to {
+    opacity: 1; /* Termina visível */
+    transform: scale(1); /* Termina no tamanho 100% */
+  }
+}
+
+/* Profiles */
+.profiles {
+  display: flex; /* Ativa layout flexível */
+  flex-wrap: wrap; /* Permite quebra de linha (responsivo) */
+  justify-content: center; /* Centraliza itens horizontalmente */
+  gap: 40px; /* Espaçamento entre itens */
+  list-style: none; /* Remove bullets padrão de listas */
+  max-width: 1200px; /* Largura máxima do container */
+  animation: fadeInUp 0.8s ease-out 0.2s both; /* Animação de entrada com delay */
+}
+
+.profile {
+  display: flex; /* Ativa layout flexível */
+  flex-direction: column; /* Organiza imagem e texto verticalmente */
+  align-items: center; /* Centraliza conteúdo horizontalmente */
+  cursor: pointer; /* Muda cursor para indicar clique */
+  transition: transform 0.3s ease, filter 0.3s ease; /* Transição suave */
+  animation: scaleIn 0.6s ease-out; /* Animação de entrada */
+}
+
+.profile:nth-child(1) {
+  animation-delay: 0.3s; /* Delay de 0.3s para primeira imagem */
+}
+
+.profile:nth-child(2) {
+  animation-delay: 0.4s; /* Delay de 0.4s para segunda imagem */
+}
+
+.profile img {
+  width: 160px; /* Largura da imagem */
+  height: 160px; /* Altura da imagem (quadrada) */
+  border-radius: 12px; /* Cantos arredondados */
+  object-fit: cover; /* Preenche sem distorção */
+  box-shadow: 0 8px 24px var(--profile-shadow); /* Sombra usando variável */
+  transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease; /* Transição suave */
+  border: 1px solid transparent; /* Borda transparente (visível no hover) */
+}
+
+.profile:hover img {
+  /* transform: scale(1.05); */ /* Aumenta tamanho ao hover (desativado) */
+  /* box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4); */ /* Sombra vermelha Netflix (desativada) */
+  /* border-color: #e50914; */ /* Borda vermelha Netflix (desativada) */
+  border-color: var(--border-hover); /* Borda usando variável */
+  /* filter: brightness(1.1); */ /* Aumenta brilho (desativado) */
+}
+
+.profile p {
+  margin-top: 16px; /* Espaço entre imagem e nome */
+  font-size: 1.1rem; /* Tamanho do texto do nome */
+  font-weight: 500; /* Peso semi-negrito */
+  letter-spacing: 0.5px; /* Espaçamento entre letras */
+  transition: color 0.3s ease, text-shadow 0.3s ease; /* Transição suave */
+  text-shadow: 0 2px 8px var(--shadow-color); /* Sombra suave usando variável */
+}
+
+.profile:hover p {
+/*   color: #e50914; */ /* Texto vermelho Netflix (desativado) */
+/*   text-shadow: 0 4px 12px rgba(229, 9, 20, 0.6); */ /* Sombra vermelha (desativada) */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem; /* Reduz tamanho do título */
+    margin-bottom: 40px; /* Reduz espaçamento */
+  }
+
+  .profiles {
+    gap: 30px; /* Reduz espaço entre perfis */
+  }
+
+  .profile img {
+    width: 140px; /* Reduz largura das imagens */
+    height: 140px; /* Reduz altura das imagens */
+  }
+
+  .profile p {
+    font-size: 1rem; /* Reduz tamanho do texto */
+  }
+
+  ul {
+    gap: 4rem; /* Aumenta gap entre itens da lista */
+  }
+
+  main {
+    margin-top: 2rem; /* Adiciona margem superior para melhor espaçamento em telas menores */
+    padding: 12rem 0; /* Aumenta padding para melhor encaixe em telas menores */
+    min-height: auto; /* Permite altura automática para evitar excesso de espaço em telas menores */
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem; /* Reduz significativamente o título */
+    margin-bottom: 30px; /* Reduz espaçamento */
+  }
+
+  .profiles {
+    gap: 20px; /* Reduz bastante o espaço entre perfis */
+  }
+
+  .profile img {
+    width: 120px; /* Tamanho móvel */
+    height: 120px; /* Mantém proporção */
+    border-radius: 8px; /* Reduz cantos arredondados */
+  }
+
+  .profile p {
+    font-size: 0.95rem; /* Reduz tamanho do texto */
+    margin-top: 12px; /* Reduz espaço entre imagem e texto */
+  }
+
+  main {
+    padding: 20px 10px; /* Reduz padding para aproveitar espaço */
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Breakpoint para dispositivos de tamanho médio (tablets grandes, notebooks pequenos) */
+  h1 {
+    font-size: 2.8rem; /* Reduz o tamanho do título para melhor encaixe */
+    margin-bottom: 50px; /* Ajusta espaçamento inferior para evitar descompasso */
+  }
+
+  .profiles {
+    gap: 34px; /* Diminui gap para ocupar melhor o espaço em telas menores */
+  }
+
+  .profile img {
+    width: 150px; /* Torna as imagens levemente menores em comparação ao desktop */
+    height: 150px; /* Mantém proporção quadrada */
+  }
+
+  .profile p {
+    font-size: 1.05rem; /* Ajusta texto para leitura em tamanhos intermediários */
+  }
+}
+
+.botao-gerenciar {
+  background: rgba(255, 255, 255, 0);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.botao-gerenciar:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+
