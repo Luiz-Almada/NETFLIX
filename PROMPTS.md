@@ -20,3 +20,4 @@
 - Me explique os códigos js da pasta catalogo. Use uma linguagem simples de enteder. Explique como se estivesse falanado com uma criança.
 - No index.html, usando localStorage, armazene o perfil ativo do nome e da imagem para que eu possa exibir na página de catalogo.html
 - Aplique um estilo no botão Gerenciar Perfis para ficar com fundo transparente, borda suave e testo preto negrito
+- Quando o theme muda para lite o botáo gerenciar perfis desaparece da tela, aplique o theme no botáo gerenciar perfis
